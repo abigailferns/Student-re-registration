@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Registration</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+        }
+
+        .container {
+            max-width: 650px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+        }
+
+        .status {
+            font-size: 18px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <div class="card shadow-sm p-4">
+
+        <h2 class="text-center mb-2">Track Your Registration</h2>
+
+        <p class="text-center text-muted mb-4">
+            Enter your registration details to check your application.
+        </p>
+
+        {% if error %}
+            <div class="alert alert-danger">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Reference Number</label>
+
+                <input type="text"
+                       name="reference_number"
+                       class="form-control"
+                       placeholder="Example: REG-2027-12345678"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Mobile Number</label>
+
+                <input type="tel"
+                       name="mobile"
+                       class="form-control"
+                       placeholder="Enter registered mobile number"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Track Registration
+            </button>
+
+        </form>
+
+        {% if registration %}
+
+            <hr class="my-4">
+
+            <h5 class="mb-3">Registration Details</h5>
+
+            <p>
+                <strong>Reference Number:</strong>
+                {{ registration.reference_number }}
+            </p>
+
+            <p>
+                <strong>Parent Name:</strong>
+                {{ registration.parent.full_name }}
+            </p>
+
+            <p>
+                <strong>Academic Year:</strong>
+                {{ registration.academic_year }}
+            </p>
+
+            <p>
+                <strong>Submission Date:</strong>
+                {{ registration.submitted_at|date:"d M Y" }}
+            </p>
+
+            <p>
+                <strong>Current Status:</strong>
+
+                <span class="status
+                    {% if registration.status == 'Approved' %}
+                        text-success
+                    {% elif registration.status == 'Rejected' %}
+                        text-danger
+                    {% elif registration.status == 'Pending Information' %}
+                        text-warning
+                    {% else %}
+                        text-primary
+                    {% endif %}">
+                    {{ registration.status }}
+                </span>
+            </p>
+
+            <hr>
+
+            <h5 class="mb-3">Children</h5>
+
+            {% for child in registration.children.all %}
+
+                <div class="border rounded p-3 mb-2">
+
+                    <strong>{{ child.student.full_name }}</strong>
+
+                    <p class="mb-1">
+                        Current Grade: {{ child.current_grade }}
+                    </p>
+
+                    <p class="mb-1">
+                        Next Grade: {{ child.next_grade }}
+                    </p>
+
+                    <p class="mb-0">
+                        Decision: {{ child.returning_decision }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    </div>
+
+    <div class="text-center mt-3">
+        <a href="/register/">Back to Registration</a>
+    </div>
+
+</div>
+
+</body>
+</html>

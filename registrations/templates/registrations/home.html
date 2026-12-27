@@ -1,0 +1,234 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ABS | Student Re-Registration Portal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #10243a;
+            --gold: #c5a56a;
+            --light: #f5f6f8;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--light);
+            color: var(--navy);
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 7%;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .school-name {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            min-height: 510px;
+            background:
+                linear-gradient(rgba(8, 25, 43, 0.78),
+                                rgba(8, 25, 43, 0.78)),
+                url("https://images.unsplash.com/photo-1562774053-701939374585?w=1800")
+                center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: auto;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 5vw, 55px);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .gold-line {
+            width: 75px;
+            height: 3px;
+            background: var(--gold);
+            margin: 25px auto;
+        }
+
+        .portal-section {
+            padding: 65px 20px;
+        }
+
+        .portal-card {
+            background: white;
+            border-radius: 14px;
+            padding: 35px;
+            height: 100%;
+            border: 1px solid #e8e8e8;
+            transition: 0.25s;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.09);
+        }
+
+        .portal-icon {
+            font-size: 36px;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .btn-school {
+            background: var(--navy);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .btn-school:hover {
+            background: #203e5d;
+            color: white;
+        }
+
+        footer {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width: 768px) {
+            .hero { min-height: 420px; }
+            .portal-section { padding: 40px 15px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container-fluid">
+        <div>
+            <div class="school-name">THE AMERICAN BACCALAUREATE SCHOOL</div>
+            <small class="text-secondary">Student Re-Registration Portal</small>
+        </div>
+        <span class="d-none d-md-inline text-secondary">
+            Academic Year 2027–2028
+        </span>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+
+        <p class="text-uppercase" style="letter-spacing: 4px; color: #d9bd8b;">
+            Welcome to ABS
+        </p>
+
+        <h1>Building Tomorrow, Together.</h1>
+
+        <div class="gold-line"></div>
+
+        <p class="fs-5">
+            Welcome to the Student Re-Registration Portal.
+            Complete your child's registration for the upcoming
+            academic year through our secure online platform.
+        </p>
+
+        <p class="mt-4">
+            Academic Year 2027–2028
+        </p>
+
+    </div>
+</section>
+
+<section class="portal-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Choose Your Portal</h2>
+            <p class="text-secondary">
+                Select the appropriate portal to continue.
+            </p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+
+            <div class="col-md-5">
+                <div class="portal-card text-center">
+
+                    <div class="portal-icon">♙</div>
+
+                    <h3>Parent Portal</h3>
+
+                    <p class="text-secondary mt-3">
+                        Submit your child's re-registration
+                        application or check the status of
+                        an existing application.
+                    </p>
+
+                    <a href="{% url 'registration_form' %}"
+                       class="btn-school">
+                        Continue as Parent
+                    </a>
+
+                    <div class="mt-3">
+                        <a href="{% url 'track_registration' %}"
+                           class="text-secondary">
+                            Track Existing Registration
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="portal-card text-center">
+
+                    <div class="portal-icon">♙</div>
+
+                    <h3>Admin Portal</h3>
+
+                    <p class="text-secondary mt-3">
+                        Authorized school staff can access
+                        registration applications, manage
+                        student records and view reports.
+                    </p>
+
+                    <a href="{% url 'staff_login' %}" class="btn-school">
+    Admin Login
+</a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p class="mb-1">The American Baccalaureate School</p>
+    <small>Student Re-Registration Portal | Academic Year 2027–2028</small>
+</footer>
+
+</body>
+</html>

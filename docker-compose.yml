@@ -1,0 +1,38 @@
+
+services:
+  db:
+    image: postgres:16
+    container_name: abs_database
+    restart: always
+    environment:
+      POSTGRES_DB: student_registration_db
+      POSTGRES_USER: abs_user
+      POSTGRES_PASSWORD: abs_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U abs_user -d student_registration_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build: .
+    container_name: abs_portal
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: 'django-insecure--y@736bool3r*8b1njpstcumk)=hxcntlky#f5$rsfs22j04tn'
+
+      DB_NAME: student_registration_db
+      DB_USER: abs_user
+      DB_PASSWORD: abs_password
+      DB_HOST: db
+      DB_PORT: 5432
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
