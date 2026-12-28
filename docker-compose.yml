@@ -1,17 +1,16 @@
-
 services:
   db:
     image: postgres:16
     container_name: abs_database
     restart: always
     environment:
-      POSTGRES_DB: student_registration_db
-      POSTGRES_USER: abs_user
-      POSTGRES_PASSWORD: abs_password
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U abs_user -d student_registration_db"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -23,11 +22,12 @@ services:
     ports:
       - "8000:8000"
     environment:
-      SECRET_KEY: 'django-insecure--y@736bool3r*8b1njpstcumk)=hxcntlky#f5$rsfs22j04tn'
-
-      DB_NAME: student_registration_db
-      DB_USER: abs_user
-      DB_PASSWORD: abs_password
+      SECRET_KEY: ${SECRET_KEY}
+      DEBUG: ${DEBUG}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
       DB_HOST: db
       DB_PORT: 5432
     depends_on:
